@@ -59,7 +59,7 @@ The workflow auto-detects the base path:
 
 No manual edits to `vite.config.ts` required.
 
-## Project structure
+## Project structure 
 
 ```
 .
