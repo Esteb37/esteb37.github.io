@@ -19,10 +19,29 @@ type Props = {
   onNext: () => void;
 };
 
-/** Renders `[text](url)` in content strings as links (e.g. to the cited research). */
+/**
+ * Renders `[text](url)` in content strings as links (e.g. to the cited research).
+ * `[text](project:<id>)` links to another portfolio entry and opens it in this modal.
+ */
 function withLinks(text: string): ReactNode[] {
   return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => {
     const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    const projectId = m?.[2].startsWith("project:") ? m[2].slice("project:".length) : null;
+    if (m && projectId) {
+      return (
+        <a
+          key={i}
+          href="#projects"
+          className="link-accent"
+          onClick={(e) => {
+            e.preventDefault();
+            window.dispatchEvent(new CustomEvent("open-project", { detail: projectId }));
+          }}
+        >
+          {m[1]}
+        </a>
+      );
+    }
     return m ? (
       <a key={i} href={m[2]} target="_blank" rel="noreferrer" className="link-accent">
         {m[1]}

@@ -84,12 +84,12 @@ export const projects: Project[] = [
     period: "ETH Zürich · Sep – Dec 2026",
     org: "Computer Vision and Geometry Lab, ETH Zürich",
     summary:
-      "A ROS 2 system for collaborative multi-robot operation that lets a heterogeneous team, a legged mobile manipulator and a wheeled bimanual humanoid, act on requests like \"find the laptop in the meeting room\" or \"find the bottle in the CVG storage\". All agents localize against a shared prior visual map with [HLOC](https://github.com/cvg/Hierarchical-Localization), map the building as they move from monocular depth, and turn open-vocabulary detections into a scene graph of object meshes. A VLM picks the skill for each request, plans against the scene graph and confirms what the robot found; [OpenFrontier](https://github.com/cvg/OpenFrontier) explores when the target is not yet mapped. The robots resolve ambiguous goals from language cues in the scene, such as signs, and use their manipulation skills to interact with the environment: opening doors and grasping novel objects with [GraspGen](https://github.com/NVlabs/GraspGen). I designed and built the stack, from localization and mapping to navigation, skills and the live 3D visualization.",
+      "A ROS 2 system for collaborative multi-robot operation that lets a heterogeneous team, a legged mobile manipulator and a wheeled bimanual humanoid, act on requests like \"find the laptop in the meeting room\" or \"find the bottle in the CVG storage\". All agents localize against a shared prior visual map with [HLOC](https://github.com/cvg/Hierarchical-Localization), map the building as they move from monocular depth, and turn open-vocabulary detections into a scene graph of object meshes. A VLM picks the skill for each request, plans against the scene graph and confirms what the robot found; [OpenFrontier](project:openfrontier) explores when the target is not yet mapped. The robots resolve ambiguous goals from language cues in the scene, such as signs, and use their manipulation skills to interact with the environment: opening doors and grasping novel objects with [GraspGen](https://github.com/NVlabs/GraspGen). I designed and built the stack, from localization and mapping to navigation, skills and the live 3D visualization.",
     highlights: [
       "Global localization with [HLOC](https://github.com/cvg/Hierarchical-Localization) ([NetVLAD](https://arxiv.org/abs/1511.07247), [SuperPoint](https://github.com/magicleap/SuperPointPretrainedNetwork) + [LightGlue](https://github.com/cvg/LightGlue), PnP) against a map recorded with Aria glasses, then continuous visual corrections fused with odometry; [ORB-SLAM3](https://github.com/UZ-SLAMLab/ORB_SLAM3) RGB-D visual odometry where depth is available.",
       "Dense mapping with [wavemap](https://github.com/ethz-asl/wavemap) at 10 Hz from [UniDepthV2](https://github.com/lpiccinelli-eth/UniDepth) monocular depth; [YOLOE](https://github.com/THU-MIG/yoloe) labels on voxels upgraded to object meshes with [SAM 3D](https://github.com/facebookresearch/sam-3d-objects) and [FoundationPose](https://github.com/NVlabs/FoundationPose), plus walls, doors and rooms.",
       "VLM-based skill selection, scene-graph mission planning and object confirmation, with [SAM 3](https://github.com/facebookresearch/sam3) for the requested target.",
-      "Language-guided exploration with [OpenFrontier](https://github.com/cvg/OpenFrontier); Nav2 planning with MPPI path following on every platform.",
+      "Language-guided exploration with [OpenFrontier](project:openfrontier); Nav2 planning with MPPI path following on every platform.",
       "Scene disambiguation from language cues such as signs (OCR), plus manipulation skills for interacting with the environment: door opening with PhySG and open-set grasping with [GraspGen](https://github.com/NVlabs/GraspGen).",
       "Live 3D visualization in viser and a web GUI showing each robot's camera, depth, segmentation and frontier views.",
     ],
@@ -287,6 +287,39 @@ export const projects: Project[] = [
       { label: "Code", href: "https://github.com/cvg/OpenFrontier" },
     ],
     featured: true,
+  },
+  {
+    id: "memfrontier",
+    sortDate: "2026-11",
+    title: "MemFrontier — Unifying Memory and Exploration for Long-Term Navigation",
+    subtitle:
+      "Image-only long-term object-goal navigation in semi-static environments, built on a shared visual memory of keyframes and frontiers.",
+    category: "Navigation & Perception",
+    period: "ETH Zürich · 2026",
+    org: "ETH Zürich · Microsoft · University of Bonn",
+    summary:
+      "MemFrontier extends [OpenFrontier](project:openfrontier) to long-term navigation, where a robot gets many object-goal tasks in the same environment and objects can move between tasks. The robot keeps one visual memory of posed RGB-D keyframes and visual frontiers, embedded in a shared SigLIP2 space. For each new task it retrieves from memory: if the target was already seen, it localizes it in 3D and goes there directly; if not, a VLM weights the remembered frontiers and exploration resumes from the most promising one. It needs no dense reconstruction and no fine-tuning.",
+    highlights: [
+      "One image-based memory for both what the robot has seen (keyframes) and where it has not been (frontiers).",
+      "Memory retrieval with SigLIP2 embeddings and FAISS, falling back to VLM-weighted frontier seeding on a miss.",
+      "Zero-shot results on GOAT-Bench (HM3D) and a semi-static Isaac Sim benchmark.",
+      "Co-author with Xander Yap, Boyang Sun, Sunghwan Hong, Marc Pollefeys, Hermann Blum and Zuria Bauer.",
+    ],
+    tags: ["VLMs", "ObjectNav", "Visual Memory", "Long-Term Navigation", "Zero-shot"],
+    cover: "memfrontier-pipeline.webp",
+    videos: [
+      {
+        kind: "mp4",
+        src: "https://xanderyap.com/memfrontier/static/videos/memfrontier_video.mp4",
+        title: "MemFrontier — project video",
+      },
+    ],
+    links: [
+      {
+        label: "Project Website",
+        href: "https://xanderyap.com/memfrontier/",
+      },
+    ],
   },
   {
     id: "ocslam",
