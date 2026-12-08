@@ -35,9 +35,21 @@ export default function SemanticDemoFeatured() {
               <span className="text-xs font-medium text-ink-subtle">{project.period}</span>
             </div>
 
-            <div className="grid gap-3 border-b border-border p-2 sm:grid-cols-2 sm:p-3">
+            <div className="px-5 pt-5 sm:px-6 sm:pt-6">
+              <h2
+                id="semantic-featured-title"
+                className="text-2xl font-semibold leading-tight text-ink sm:text-3xl"
+              >
+                {project.title}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+                {project.subtitle}
+              </p>
+            </div>
+
+            <div className="grid gap-3 border-b border-border p-2 pt-4 sm:grid-cols-2 sm:p-3 sm:pt-5">
               {videos.map((video) => (
-                <div key={video.src}>
+                <div key={video.src} className={video.src.includes("reachy") ? "" : "hidden sm:block"}>
                   <VideoEmbedView video={video} />
                   <p className="mt-1.5 px-1 text-xs text-ink-subtle">{video.title}</p>
                 </div>
@@ -45,16 +57,7 @@ export default function SemanticDemoFeatured() {
             </div>
 
             <div className="p-5 sm:p-6">
-              <h2
-                id="semantic-featured-title"
-                className="text-2xl font-semibold leading-tight text-ink sm:text-3xl"
-              >
-                {project.title}
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-ink-muted sm:text-base">
-                {project.subtitle}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
                   <span key={tag} className="chip">
                     {tag}
