@@ -31,6 +31,20 @@ export default function Projects() {
     [filtered],
   );
 
+  // Lets other sections (the featured project) open a project's modal: dispatch "open-project" with its id.
+  useEffect(() => {
+    const open = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      const all = [...projects].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+      const idx = all.findIndex((p) => p.id === id);
+      if (idx < 0) return;
+      setFilter("All");
+      setActiveIndex(idx);
+    };
+    window.addEventListener("open-project", open);
+    return () => window.removeEventListener("open-project", open);
+  }, []);
+
   const trackRef = useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);

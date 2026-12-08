@@ -74,6 +74,60 @@ export const projects: Project[] = [
     ],
     featured: true,
   },
+  {
+    id: "semantic-multi-robot",
+    sortDate: "2026-12",
+    title: "Language-Grounded Multi-Robot Navigation and Manipulation",
+    subtitle:
+      "Heterogeneous robots that turn natural-language requests into action: a legged manipulator and a wheeled humanoid share one visual map, build a live open-vocabulary 3D scene graph, resolve ambiguous goals through language cues in the scene, and use their manipulation skills to act on the environment.",
+    category: "Navigation & Perception",
+    period: "ETH Zürich · Sep – Dec 2026",
+    org: "Computer Vision and Geometry Lab, ETH Zürich",
+    summary:
+      "A ROS 2 system for collaborative multi-robot operation that lets a heterogeneous team, a legged mobile manipulator and a wheeled bimanual humanoid, act on requests like \"find the laptop in the meeting room\" or \"find the bottle in the CVG storage\". All agents localize against a shared prior visual map with [HLOC](https://github.com/cvg/Hierarchical-Localization), map the building as they move from monocular depth, and turn open-vocabulary detections into a scene graph of object meshes. A VLM picks the skill for each request, plans against the scene graph and confirms what the robot found; [OpenFrontier](https://github.com/cvg/OpenFrontier) explores when the target is not yet mapped. The robots resolve ambiguous goals from language cues in the scene, such as signs, and use their manipulation skills to interact with the environment: opening doors and grasping novel objects with [GraspGen](https://github.com/NVlabs/GraspGen). I designed and built the stack, from localization and mapping to navigation, skills and the live 3D visualization.",
+    highlights: [
+      "Global localization with [HLOC](https://github.com/cvg/Hierarchical-Localization) ([NetVLAD](https://arxiv.org/abs/1511.07247), [SuperPoint](https://github.com/magicleap/SuperPointPretrainedNetwork) + [LightGlue](https://github.com/cvg/LightGlue), PnP) against a map recorded with Aria glasses, then continuous visual corrections fused with odometry; [ORB-SLAM3](https://github.com/UZ-SLAMLab/ORB_SLAM3) RGB-D visual odometry where depth is available.",
+      "Dense mapping with [wavemap](https://github.com/ethz-asl/wavemap) at 10 Hz from [UniDepthV2](https://github.com/lpiccinelli-eth/UniDepth) monocular depth; [YOLOE](https://github.com/THU-MIG/yoloe) labels on voxels upgraded to object meshes with [SAM 3D](https://github.com/facebookresearch/sam-3d-objects) and [FoundationPose](https://github.com/NVlabs/FoundationPose), plus walls, doors and rooms.",
+      "VLM-based skill selection, scene-graph mission planning and object confirmation, with [SAM 3](https://github.com/facebookresearch/sam3) for the requested target.",
+      "Language-guided exploration with [OpenFrontier](https://github.com/cvg/OpenFrontier); Nav2 planning with MPPI path following on every platform.",
+      "Scene disambiguation from language cues such as signs (OCR), plus manipulation skills for interacting with the environment: door opening with PhySG and open-set grasping with [GraspGen](https://github.com/NVlabs/GraspGen).",
+      "Live 3D visualization in viser and a web GUI showing each robot's camera, depth, segmentation and frontier views.",
+    ],
+    tags: [
+      "ROS 2",
+      "Multi-Robot Collaboration",
+      "Heterogeneous Robots",
+      "VLMs",
+      "Open-Vocabulary Mapping",
+      "Visual Localization",
+      "MPPI",
+      "Mobile Manipulation",
+    ],
+    cover: "semantic-demo-cover-team.webp",
+    gallery: [
+      "semantic-demo-architecture.png",
+      "semantic-demo-hloc.webp",
+      "semantic-demo-mppi.webp",
+      "semantic-demo-dense.webp",
+      "semantic-demo-laptop.webp",
+      "semantic-demo-planning.webp",
+      "semantic-demo-door.webp",
+      "semantic-demo-grasping.webp",
+    ],
+    videos: [
+      {
+        kind: "mp4",
+        src: "spot-semantic-demo.mp4",
+        title: "Legged mobile manipulator: object search, scene disambiguation and door opening",
+      },
+      {
+        kind: "mp4",
+        src: "reachy-semantic-demo.mp4",
+        title: "Wheeled humanoid: object search, visual memory retrieval and open-set grasping",
+      },
+    ],
+    featured: true,
+  },
 
   // === Robot Learning & Manipulation ===
   {

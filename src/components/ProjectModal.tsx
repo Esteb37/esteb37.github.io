@@ -6,7 +6,7 @@ import {
   X,
   ZoomIn,
 } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import type { Project } from "@/lib/types";
 import { asset } from "@/lib/asset";
 import VideoEmbedView from "./VideoEmbed";
@@ -18,6 +18,20 @@ type Props = {
   onPrev: () => void;
   onNext: () => void;
 };
+
+/** Renders `[text](url)` in content strings as links (e.g. to the cited research). */
+function withLinks(text: string): ReactNode[] {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    return m ? (
+      <a key={i} href={m[2]} target="_blank" rel="noreferrer" className="link-accent">
+        {m[1]}
+      </a>
+    ) : (
+      part
+    );
+  });
+}
 
 export default function ProjectModal({
   projects,
@@ -200,7 +214,7 @@ export default function ProjectModal({
                 ) : null}
 
                 <p className="mt-5 text-base leading-relaxed text-ink-muted">
-                  {project.summary}
+                  {withLinks(project.summary)}
                 </p>
 
                 {project.highlights.length > 0 ? (
@@ -210,10 +224,32 @@ export default function ProjectModal({
                       {project.highlights.map((h) => (
                         <li key={h} className="flex gap-2.5">
                           <span className="bullet" />
-                          <span>{h}</span>
+                          <span>{withLinks(h)}</span>
                         </li>
                       ))}
                     </ul>
+                  </div>
+                ) : null}
+
+                {videos.length > 0 ? (
+                  <div className="mt-6">
+                    <h4 className="list-heading">Videos</h4>
+                    <div
+                      className={`mt-3 grid gap-4 ${
+                        videos.length > 1 ? "sm:grid-cols-2" : ""
+                      }`}
+                    >
+                      {videos.map((video) => (
+                        <div key={`${video.kind}-${video.src}`}>
+                          <VideoEmbedView video={video} />
+                          {video.title ? (
+                            <p className="mt-2 text-sm text-ink-subtle">
+                              {video.title}
+                            </p>
+                          ) : null}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 ) : null}
 
@@ -254,28 +290,6 @@ export default function ProjectModal({
                     </span>
                   ))}
                 </div>
-
-                {videos.length > 0 ? (
-                  <div className="mt-8">
-                    <h4 className="list-heading">Videos</h4>
-                    <div
-                      className={`mt-3 grid gap-4 ${
-                        videos.length > 1 ? "sm:grid-cols-2" : ""
-                      }`}
-                    >
-                      {videos.map((video) => (
-                        <div key={`${video.kind}-${video.src}`}>
-                          <VideoEmbedView video={video} />
-                          {video.title ? (
-                            <p className="mt-2 text-sm text-ink-subtle">
-                              {video.title}
-                            </p>
-                          ) : null}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
               </div>
             </div>
           </motion.div>

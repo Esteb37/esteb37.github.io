@@ -8,6 +8,7 @@ import Nav from "./components/Nav";
 import Projects from "./components/Projects";
 import Research from "./components/Research";
 // import RSS2026Featured from "./components/RSS2026Featured";
+import SemanticDemoFeatured from "./components/SemanticDemoFeatured";
 import Skills from "./components/Skills";
 // import WorldMap from "./components/WorldMap";
 
@@ -16,7 +17,9 @@ export default function App() {
     <div className="min-h-screen bg-bg text-ink">
       <Nav />
       <main>
-        {/* Temporary RSS 2026 entry point; the existing portfolio continues below. */}
+        {/* Featured entry point; shelve by commenting out (as RSS2026Featured). The portfolio continues below. */}
+        {/* <RSS2026Featured /> */}
+        <SemanticDemoFeatured />
         <Hero />
         <About />
         <Experience />
